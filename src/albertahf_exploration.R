@@ -83,6 +83,13 @@ disturbance_groups <- list(
 )
 
 #Principal Components Analysis
+pca_hf <- prcomp(
+  na.omit(covars_hf_scaled),
+  scale. = TRUE
+)
+
+summary(pca_hf)
+
 pca_linear <- prcomp(
   na.omit(covars_hf_scaled)[, disturbance_groups$Linear],
   scale. = TRUE
