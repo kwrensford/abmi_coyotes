@@ -82,6 +82,7 @@ disturbance_groups <- list(
   )
 )
 
+#Principal Components Analysis
 pca_linear <- prcomp(
   na.omit(covars_hf_scaled)[, disturbance_groups$Linear],
   scale. = TRUE
@@ -450,3 +451,11 @@ hf_prev_region %>%
     y = NULL
   ) +
   theme_bw()
+
+#Comparison to CHFI
+covars_chfi <- read.csv("data/covars.csv")
+
+hist(covars_chfi$hf)
+hist(covars_hf$SeismicLineWide_buf)
+hist(covars_hf$CultivationCrop_buf)
+hist(covars_hf$RoadHardSurface_buf)
